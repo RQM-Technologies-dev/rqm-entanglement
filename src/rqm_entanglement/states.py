@@ -18,7 +18,7 @@ def normalize_state(psi: NDArray, atol: float = ATOL) -> NDArray[np.complex128]:
     norm = float(np.linalg.norm(psi))
     if norm < atol:
         raise ValueError("Cannot normalize a zero-amplitude state vector.")
-    return (psi / norm).astype(np.complex128)
+    return np.asarray(psi / norm, dtype=np.complex128)
 
 
 def state_from_amplitudes(
